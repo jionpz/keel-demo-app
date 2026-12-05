@@ -54,6 +54,15 @@ export function remainingCount(todos) {
   return count
 }
 
+/** 统计已完成事项数量；只认 done === true，与 remainingCount 对称。 */
+export function completedCount(todos) {
+  let count = 0
+  for (const t of todos) {
+    if (t.done === true) count += 1
+  }
+  return count
+}
+
 function nextId(todos) {
   let max = 0
   for (const t of todos) {

@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addTodo, filterTodos, parseFilter, remainingCount, removeTodo, toggleTodo } from '../src/todos.js'
+import {
+  addTodo,
+  completedCount,
+  filterTodos,
+  parseFilter,
+  remainingCount,
+  removeTodo,
+  toggleTodo,
+} from '../src/todos.js'
 
 test('addTodo 追加一条未完成事项', () => {
   const todos = addTodo([], '写周报')
@@ -141,4 +149,29 @@ test('remainingCount 全部完成时返回 0', () => {
     { id: 2, title: 'b', done: true },
   ]
   assert.equal(remainingCount(todos), 0)
+})
+
+// --- completedCount --------------------------------------------------------
+
+test('completedCount 对空数组返回 0', () => {
+  assert.equal(completedCount([]), 0)
+})
+
+test('completedCount 只统计已完成事项', () => {
+  assert.equal(completedCount(sample()), 1)
+})
+
+test('completedCount 全部完成时返回数组长度', () => {
+  const todos = [
+    { id: 1, title: 'a', done: true },
+    { id: 2, title: 'b', done: true },
+  ]
+  assert.equal(completedCount(todos), todos.length)
+})
+
+test('completedCount 不修改入参', () => {
+  const todos = sample()
+  const snapshot = structuredClone(todos)
+  completedCount(todos)
+  assert.deepEqual(todos, snapshot)
 })
