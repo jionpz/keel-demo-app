@@ -16,7 +16,7 @@ function formatField(value) {
   return `"${text.replaceAll('"', '""')}"`
 }
 
-/** 把事项数组序列化为 CSV 文本（含固定表头，行分隔符为 `\n`）。 */
+/** 把事项数组序列化为 CSV 文本（含固定表头，记录分隔符为 `\r\n`）。 */
 export function exportTodosCsv(todos) {
   const lines = [CSV_HEADER]
   for (const todo of todos) {
@@ -28,7 +28,7 @@ export function exportTodosCsv(todos) {
       ].join(','),
     )
   }
-  return lines.join('\n')
+  return lines.join('\r\n')
 }
 
 /**
